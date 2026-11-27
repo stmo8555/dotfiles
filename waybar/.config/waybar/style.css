@@ -1,0 +1,91 @@
+* {
+    font-family: "JetBrainsPropo Nerd Font";
+}
+
+#waybar {
+    background: black;
+}
+
+#idle_inhibitor,
+#pulseaudio,
+#network,
+#backlight,
+#battery,
+#clock,
+#tray {
+    margin: 0 0.1em;
+    color: #fafafa;
+}
+
+.modules-right {
+    /* border: 1px solid white; */
+    /* border-radius: 1000px; */
+    padding: 0.25em 0.5em;
+    margin-left: 1em;
+}
+
+.modules-right>* {
+    border-right: rgba(240, 240, 240, 0.5) 1px solid;
+}
+
+.modules-right>*:last-child {
+    border-right: 0;
+}
+
+#workspaces {
+    font-size: 1rem;
+    /* border: 1px solid white; */
+    /* border-radius: 100px; */
+}
+
+#workspaces * {
+    color: #fafafa
+}
+
+#window {
+    color: #fafafa;
+    font-weight: bold;
+}
+
+#pulseaudio {
+    color: #fafafa;
+}
+
+#network {
+    color: #fafafa;
+}
+
+#network.disabled {
+    color: #f9e2af;
+}
+
+#backlight {
+    color: #fafafa;
+}
+
+#battery {
+    color: #fafafa;
+}
+
+#battery.critical:not(.charging) {
+    color: #f38ba8;
+    animation-name: battery-blink;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes battery-blink {
+    to {
+        color: #fafafa;
+    }
+}
+
+#clock {
+    color: #fafafa;
+}
+
+#tray {
+    color: #fafafa;
+}
