@@ -16,8 +16,6 @@ if [ -f "$HOME/.env" ]; then
   set +a       # stop auto-exporting
 fi   
 
-export PATH="/opt/gnatstudio/bin:$HOME/.local/bin:$PATH"
-
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 run() { local f=$1; shift; ./"$f" "$@"; }
@@ -30,7 +28,7 @@ complete -f run
 alias server="ssh -X raspis@raspberrypi.local"
 
 # ── Prompt ──────────────────────────────────────────────
-source /usr/share/git/completion/git-prompt.sh
+# source /usr/share/git/completion/git-prompt.sh
 __prompt() {
     local status=$?
     local reset='\[\e[0m\]' dim='\[\e[90m\]' blue='\[\e[1;34m\]'
@@ -39,7 +37,7 @@ __prompt() {
     local arrow="${green}❯"
     [[ $status -ne 0 ]] && arrow="${red}❯"
 
-    local git=$(__git_ps1 " ${magenta}%s")
+    # local git=$(__git_ps1 " ${magenta}%s")
 
     PS1="\n${cyan}\u${dim}@${cyan}\h ${dim}in ${blue}\w${git}${reset}\n${arrow}${reset} "
 }
@@ -47,6 +45,7 @@ PROMPT_COMMAND=__prompt
 
 alias nvimc='cd ~/.config/nvim'
 alias hypc='cd ~/.config/hypr'
+alias nixc='cd /etc/nixos'
 alias src='source ~/.bashrc && echo "sourced .bashrc"'
 
 # ── fzf (** completion, Ctrl-T, Ctrl-R, Alt-C) ─────────
